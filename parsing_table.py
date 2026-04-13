@@ -23,7 +23,7 @@ class ParsingTable:
         self.conflicts: list[tuple[tuple[str, str], list[tuple[str, ...]]]] = []
         self._build()
 
-    # ── Construcción ─────────────────────────────────────────────────────────
+    #Construcción 
 
     def _add_entry(self, nt: str, terminal: str, rhs: list[str]):
         key = (nt, terminal)
@@ -54,13 +54,13 @@ class ParsingTable:
             if len(entries) > 1
         ]
 
-    # ── Propiedades ──────────────────────────────────────────────────────────
+    #Propiedades 
 
     @property
     def is_ll1(self) -> bool:
         return len(self.conflicts) == 0
 
-    # ── Helpers de formato ───────────────────────────────────────────────────
+    #Helpers de formato
 
     def _prod_str(self, nt: str, rhs: tuple[str, ...]) -> str:
         return f"{nt}→{' '.join(rhs)}"
@@ -71,8 +71,7 @@ class ParsingTable:
             return ''
         return ' / '.join(self._prod_str(nt, r) for r in entries)
 
-    # ── Visualización ─────────────────────────────────────────────────────────
-
+    #Visualización
     def display(self) -> str:
         terminals = sorted(self.g.terminals) + ['$']
         nts = self.g.non_terminals

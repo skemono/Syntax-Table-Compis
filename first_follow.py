@@ -1,7 +1,3 @@
-"""
-first_follow.py — Cálculo de los conjuntos FIRST y FOLLOW
-"""
-
 from grammar import Grammar, EPSILON
 
 
@@ -79,7 +75,7 @@ class FirstFollowCalculator:
                     if len(self.first[nt]) > prev:
                         changed = True
 
-    # ── FOLLOW ───────────────────────────────────────────────────────────────
+    #FOLLOW
 
     def _compute_follow(self):
         """Iteración de punto fijo para los conjuntos FOLLOW."""
@@ -111,7 +107,7 @@ class FirstFollowCalculator:
                         if len(self.follow[sym]) > prev:
                             changed = True
 
-    # ── Visualización ─────────────────────────────────────────────────────────
+    #Visualización
 
     def display_first(self) -> str:
         w = max(len(nt) for nt in self.g.non_terminals)

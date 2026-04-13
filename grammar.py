@@ -1,7 +1,3 @@
-"""
-grammar.py — Representación de una Gramática Libre de Contexto (GLC)
-"""
-
 EPSILON = 'ε'
 
 
@@ -22,7 +18,7 @@ class Grammar:
         self.terminals: set[str] = set()
         self.start_symbol: str | None = None
 
-    # ── Construcción ─────────────────────────────────────────────────────────
+    #Construcción
 
     def add_production(self, lhs: str, rhs_list: list[list[str]]):
         """Agrega las alternativas de una producción para el no-terminal `lhs`."""
@@ -42,7 +38,7 @@ class Grammar:
                     if sym != EPSILON and sym not in self.productions:
                         self.terminals.add(sym)
 
-    # ── Parser de texto ──────────────────────────────────────────────────────
+    #Parser de texto
 
     @classmethod
     def from_text(cls, text: str) -> 'Grammar':
@@ -81,7 +77,7 @@ class Grammar:
         g.finalize()
         return g
 
-    # ── Visualización ─────────────────────────────────────────────────────────
+    #Visualización
 
     def __str__(self) -> str:
         lines: list[str] = []

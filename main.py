@@ -20,11 +20,11 @@ from grammar import Grammar
 from first_follow import FirstFollowCalculator
 from parsing_table import ParsingTable
 
-# ── Gramáticas predefinidas ──────────────────────────────────────────────────
+#Gramáticas predefinidas
 
 GRAMMARS: dict[str, str] = {
 
-    # ── Gramática 1: Expresiones Aritméticas (vista en clase) ────────────────
+    #Gramática 1: Expresiones Aritméticas (vista en clase)
     "Gramática 1 — Expresiones Aritméticas": """
 E  -> T E'
 E' -> + T E' | ε
@@ -33,7 +33,7 @@ T' -> * F T' | ε
 F  -> ( E ) | id
 """,
 
-    # ── Gramática 2: If-Then-Else con "Dangling Else" (NO es LL(1)) ──────────
+    # Gramática 2: If-Then-Else con "Dangling Else" (NO es LL(1))
     # Elegida para demostrar la detección de conflictos.
     # Terminales:  i = if   |  t = then  |  e = else  |  a = stmt simple  |  b = bool_expr
     "Gramática 2 — If-Then-Else (Dangling Else)": """
@@ -42,7 +42,7 @@ S' -> e S | ε
 E  -> b
 """,
 
-    # ── Gramática 3: Declaraciones de Variables (LL(1)) ──────────────────────
+    # Gramática 3: Declaraciones de Variables (LL(1))
     # Elegida para mostrar una gramática LL(1) diferente a la aritmética.
     # Terminales: int, float, bool, id, ,
     "Gramática 3 — Declaraciones de Variables": """
@@ -52,7 +52,7 @@ T  -> int | float | bool
 """,
 }
 
-# ── Función principal de análisis ────────────────────────────────────────────
+#Función principal de análisis 
 
 def _divider(title: str = ""):
     pad = 56
@@ -79,7 +79,7 @@ def analyze(name: str, grammar_text: str):
     print(table.display())
 
 
-# ── Modo interactivo ──────────────────────────────────────────────────────────
+#Modo interactivo
 
 def interactive_mode():
     _divider("Modo Interactivo")
@@ -108,7 +108,7 @@ def main():
     print("""
 ╔══════════════════════════════════════════════════════════╗
 ║     Calculadora  FIRST / FOLLOW / Tabla LL(1)            ║
-║     Diseño de Lenguajes de Programación — Abril 2026     ║
+║         Diseño de Lenguajes de Programación              ║
 ╚══════════════════════════════════════════════════════════╝""")
 
     for name, text in GRAMMARS.items():
